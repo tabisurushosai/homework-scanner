@@ -20,7 +20,7 @@
 - [x] T015: src/storage.ts (chrome.storage.local ラッパ、型付き)
 
 ## Phase 3: コア機能実装 (T016-T030 = 15タスク、上の features 5個を3タスクずつ分解)
-- [ ] T016: local-ocr — 設計
+- [x] T016: local-ocr — 設計
 - [ ] T017: local-ocr — 実装
 - [ ] T018: local-ocr — テスト・整合
 - [ ] T019: hint-template — 設計
