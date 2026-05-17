@@ -7,7 +7,7 @@
   "scripts": {
     "build": "vite build",
     "lint": "eslint . --ext .ts",
-    "test": "node tests/hint.test.mjs",
+    "test": "node tests/hint.test.mjs && node tests/topic.test.mjs && node tests/progress.test.mjs && node tests/parent-export.test.mjs && node tests/upgrade.test.mjs",
     "package": "npm run build && mkdir -p release && zip -r release/homework-scanner.zip dist manifest.json icons _locales"
   },
   "devDependencies": {

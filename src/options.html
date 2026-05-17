@@ -19,6 +19,14 @@
             <div class="actions">
                 <button id="premium-upgrade-btn" class="primary-btn" hidden data-i18n="premium_upgrade_button"></button>
             </div>
+            <div id="premium-redeem" class="actions premium-redeem" hidden>
+                <label for="license-code" data-i18n="premium_license_label"></label>
+                <input id="license-code" type="text" autocomplete="off" spellcheck="false"
+                       data-i18n="premium_license_placeholder"
+                       aria-describedby="license-status" />
+                <button id="license-redeem-btn" data-i18n="premium_redeem_button"></button>
+                <p id="license-status" role="status" aria-live="polite" hidden></p>
+            </div>
         </section>
         <section id="progress-log-section" class="settings-group">
             <h2 data-i18n="progress_options_title"></h2>

@@ -12,6 +12,11 @@ import {
   ensureTrialStarted,
   type PremiumStatus,
 } from './premium';
+import {
+  openCheckout,
+  redeemLicenseCode,
+  applyCheckoutSuccessFromUrl,
+} from './upgrade';
 
 const PREMIUM_GATED_RANGES: ReadonlyArray<ExportRange> = ['30d', 'all'];
 
@@ -24,6 +29,7 @@ function applyPremiumGate(status: PremiumStatus): void {
   const statusEl = document.getElementById('premium-status');
   const hintEl = document.getElementById('premium-hint');
   const upgradeBtn = document.getElementById('premium-upgrade-btn') as HTMLButtonElement | null;
+  const redeemBlock = document.getElementById('premium-redeem');
   const rangeSel = document.getElementById('export-range') as HTMLSelectElement | null;
 
   if (statusEl) {
@@ -44,6 +50,9 @@ function applyPremiumGate(status: PremiumStatus): void {
   }
   if (upgradeBtn) {
     upgradeBtn.hidden = status.isPremium;
+  }
+  if (redeemBlock) {
+    redeemBlock.hidden = status.isPremium;
   }
 
   if (rangeSel) {
@@ -153,11 +162,39 @@ async function refreshPremiumUi(): Promise<void> {
   applyPremiumGate(status);
 }
 
+function showLicenseStatus(messageKey: string): void {
+  const el = document.getElementById('license-status');
+  if (!el) return;
+  el.textContent = t(messageKey);
+  el.hidden = false;
+  window.setTimeout(() => {
+    el.hidden = true;
+  }, 4000);
+}
+
+async function handleRedeem(): Promise<void> {
+  const input = document.getElementById('license-code') as HTMLInputElement | null;
+  if (!input) return;
+  const ok = await redeemLicenseCode(input.value);
+  if (ok) {
+    input.value = '';
+    showLicenseStatus('premium_redeem_success');
+    await refreshPremiumUi();
+  } else {
+    showLicenseStatus('premium_redeem_failed');
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   applyI18n();
 
   renderProgressLog().catch((e) => console.warn('Failed to render progress log', e));
-  refreshPremiumUi().catch((e) => console.warn('Failed to render premium UI', e));
+
+  const initPremiumUi = async (): Promise<void> => {
+    await applyCheckoutSuccessFromUrl(window.location.search);
+    await refreshPremiumUi();
+  };
+  initPremiumUi().catch((e) => console.warn('Failed to render premium UI', e));
 
   const exportBtn = document.getElementById('progress-export-csv');
   if (exportBtn) {
@@ -169,8 +206,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const upgradeBtn = document.getElementById('premium-upgrade-btn');
   if (upgradeBtn) {
     upgradeBtn.addEventListener('click', () => {
-      // T033 will wire this to a Stripe Checkout URL.
-      console.log('Premium upgrade requested (T033 not yet implemented)');
+      const locale = chrome.i18n?.getUILanguage?.()?.startsWith('ja') ? 'ja' : 'en';
+      openCheckout({ locale }).catch((e) => console.warn('Checkout open failed', e));
+    });
+  }
+
+  const redeemBtn = document.getElementById('license-redeem-btn');
+  if (redeemBtn) {
+    redeemBtn.addEventListener('click', () => {
+      handleRedeem().catch((e) => console.warn('Redeem handler error', e));
     });
   }
 

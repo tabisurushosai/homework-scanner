@@ -200,5 +200,25 @@
   "premium_unlocked_hint": {
     "message": "すべてのエクスポート期間をご利用いただけます。",
     "description": "Hint shown when all export ranges are available"
+  },
+  "premium_license_label": {
+    "message": "ライセンスコード:",
+    "description": "Label for the license code input"
+  },
+  "premium_license_placeholder": {
+    "message": "HSP-XXXX-XXXX-XXXX",
+    "description": "Placeholder for the license code input"
+  },
+  "premium_redeem_button": {
+    "message": "コードを引き換える",
+    "description": "Button to redeem a license code"
+  },
+  "premium_redeem_success": {
+    "message": "プレミアム機能を有効化しました",
+    "description": "Status: license redeemed successfully"
+  },
+  "premium_redeem_failed": {
+    "message": "コードが無効です",
+    "description": "Status: license code invalid"
   }
 }

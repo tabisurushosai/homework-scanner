@@ -200,5 +200,25 @@
   "premium_unlocked_hint": {
     "message": "All export ranges are available.",
     "description": "Hint shown when all export ranges are available"
+  },
+  "premium_license_label": {
+    "message": "License code:",
+    "description": "Label for the license code input"
+  },
+  "premium_license_placeholder": {
+    "message": "HSP-XXXX-XXXX-XXXX",
+    "description": "Placeholder for the license code input"
+  },
+  "premium_redeem_button": {
+    "message": "Redeem code",
+    "description": "Button to redeem a license code"
+  },
+  "premium_redeem_success": {
+    "message": "Premium features unlocked",
+    "description": "Status: license redeemed successfully"
+  },
+  "premium_redeem_failed": {
+    "message": "Invalid code",
+    "description": "Status: license code invalid"
   }
 }
