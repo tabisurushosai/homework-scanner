@@ -1,0 +1,34 @@
+{
+  "appName": {
+    "message": "Homework Scanner",
+    "description": "The name of the application"
+  },
+  "appDesc": {
+    "message": "Extract problems from camera/screenshots and get hints (Local OCR)",
+    "description": "The description of the application"
+  },
+  "popup_title": {
+    "message": "Homework Scanner",
+    "description": "Title in the popup"
+  },
+  "popup_scan_button": {
+    "message": "Scan Problem",
+    "description": "Button to start scanning"
+  },
+  "popup_history_button": {
+    "message": "Show History",
+    "description": "Button to show history"
+  },
+  "popup_settings_button": {
+    "message": "Settings",
+    "description": "Button to open settings"
+  },
+  "options_title": {
+    "message": "Settings",
+    "description": "Title in the options page"
+  },
+  "options_save_button": {
+    "message": "Save",
+    "description": "Button to save settings"
+  }
+}
