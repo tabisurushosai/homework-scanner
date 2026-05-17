@@ -1,11 +1,35 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html>
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>__MSG_appName__</title>
+  <link rel="stylesheet" href="./popup.css">
 </head>
 <body>
-  <div id="app"></div>
+  <div class="container">
+    <header>
+      <h1 data-i18n="popup_title"></h1>
+    </header>
+    <main>
+      <div class="actions">
+        <button id="scan-btn" class="primary-btn">
+          <span class="icon">📸</span>
+          <span data-i18n="popup_scan_button"></span>
+        </button>
+        <div class="secondary-actions">
+          <button id="history-btn" class="secondary-btn">
+            <span class="icon">📜</span>
+            <span data-i18n="popup_history_button"></span>
+          </button>
+          <button id="settings-btn" class="secondary-btn">
+            <span class="icon">⚙️</span>
+            <span data-i18n="popup_settings_button"></span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
   <script type="module" src="./popup.ts"></script>
 </body>
 </html>
