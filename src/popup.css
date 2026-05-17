@@ -185,3 +185,22 @@ button:active {
   padding: 6px 4px;
   text-align: left;
 }
+
+.premium-section {
+  padding: 12px;
+  background-color: var(--secondary-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.premium-status {
+  margin: 4px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.premium-hint {
+  margin: 4px 0 8px 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}

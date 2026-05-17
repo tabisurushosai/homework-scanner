@@ -166,5 +166,39 @@
   "export_failed": {
     "message": "エクスポートに失敗しました",
     "description": "Status message: export failed"
+  },
+  "premium_section_title": {
+    "message": "プレミアム",
+    "description": "Section title for premium status"
+  },
+  "premium_status_unlocked": {
+    "message": "プレミアム機能が有効です",
+    "description": "Status when premium has been purchased"
+  },
+  "premium_status_trial": {
+    "message": "無料お試し中 (残り $DAYS$ 日)",
+    "description": "Status when trial is active",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "premium_status_locked": {
+    "message": "無料プランをご利用中です",
+    "description": "Status when trial expired and not purchased"
+  },
+  "premium_upgrade_button": {
+    "message": "プレミアムにアップグレード ($3)",
+    "description": "Button to upgrade to premium"
+  },
+  "premium_locked_hint": {
+    "message": "プレミアムで「直近30日」「全期間」エクスポートが解放されます。",
+    "description": "Hint shown when export ranges are gated"
+  },
+  "premium_unlocked_hint": {
+    "message": "すべてのエクスポート期間をご利用いただけます。",
+    "description": "Hint shown when all export ranges are available"
   }
 }

@@ -7,6 +7,56 @@ import {
   downloadCsv,
   type ExportRange,
 } from './parent-export';
+import {
+  getPremiumStatus,
+  ensureTrialStarted,
+  type PremiumStatus,
+} from './premium';
+
+const PREMIUM_GATED_RANGES: ReadonlyArray<ExportRange> = ['30d', 'all'];
+
+function isRangeUnlocked(range: ExportRange, status: PremiumStatus): boolean {
+  if (status.isPremium || status.isTrial) return true;
+  return !PREMIUM_GATED_RANGES.includes(range);
+}
+
+function applyPremiumGate(status: PremiumStatus): void {
+  const statusEl = document.getElementById('premium-status');
+  const hintEl = document.getElementById('premium-hint');
+  const upgradeBtn = document.getElementById('premium-upgrade-btn') as HTMLButtonElement | null;
+  const rangeSel = document.getElementById('export-range') as HTMLSelectElement | null;
+
+  if (statusEl) {
+    if (status.isPremium) {
+      statusEl.textContent = t('premium_status_unlocked');
+    } else if (status.isTrial) {
+      statusEl.textContent = chrome.i18n.getMessage('premium_status_trial', [
+        String(status.trialDaysRemaining),
+      ]);
+    } else {
+      statusEl.textContent = t('premium_status_locked');
+    }
+  }
+
+  const unlocked = status.isPremium || status.isTrial;
+  if (hintEl) {
+    hintEl.textContent = unlocked ? t('premium_unlocked_hint') : t('premium_locked_hint');
+  }
+  if (upgradeBtn) {
+    upgradeBtn.hidden = status.isPremium;
+  }
+
+  if (rangeSel) {
+    for (const opt of Array.from(rangeSel.options)) {
+      const range = opt.value as ExportRange;
+      const allowed = isRangeUnlocked(range, status);
+      opt.disabled = !allowed;
+      if (!allowed && rangeSel.value === range) {
+        rangeSel.value = '7d';
+      }
+    }
+  }
+}
 
 async function renderProgressLog(): Promise<void> {
   const tbody = document.getElementById('progress-log-tbody');
@@ -67,7 +117,10 @@ function showExportStatus(messageKey: string): void {
 
 async function handleExport(): Promise<void> {
   const rangeSel = document.getElementById('export-range') as HTMLSelectElement | null;
-  const range = (rangeSel?.value as ExportRange) ?? '7d';
+  const requested = (rangeSel?.value as ExportRange) ?? '7d';
+
+  const status = await getPremiumStatus();
+  const range: ExportRange = isRangeUnlocked(requested, status) ? requested : '7d';
 
   const items = (await getStorage('homework_items')) ?? [];
   if (items.length === 0) return;
@@ -94,15 +147,30 @@ async function handleExport(): Promise<void> {
   }
 }
 
+async function refreshPremiumUi(): Promise<void> {
+  await ensureTrialStarted();
+  const status = await getPremiumStatus();
+  applyPremiumGate(status);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   applyI18n();
 
   renderProgressLog().catch((e) => console.warn('Failed to render progress log', e));
+  refreshPremiumUi().catch((e) => console.warn('Failed to render premium UI', e));
 
   const exportBtn = document.getElementById('progress-export-csv');
   if (exportBtn) {
     exportBtn.addEventListener('click', () => {
       handleExport().catch((e) => console.warn('Export handler error', e));
+    });
+  }
+
+  const upgradeBtn = document.getElementById('premium-upgrade-btn');
+  if (upgradeBtn) {
+    upgradeBtn.addEventListener('click', () => {
+      // T033 will wire this to a Stripe Checkout URL.
+      console.log('Premium upgrade requested (T033 not yet implemented)');
     });
   }
 

@@ -166,5 +166,39 @@
   "export_failed": {
     "message": "Export failed",
     "description": "Status message: export failed"
+  },
+  "premium_section_title": {
+    "message": "Premium",
+    "description": "Section title for premium status"
+  },
+  "premium_status_unlocked": {
+    "message": "Premium features are active",
+    "description": "Status when premium has been purchased"
+  },
+  "premium_status_trial": {
+    "message": "Free trial active ($DAYS$ day(s) remaining)",
+    "description": "Status when trial is active",
+    "placeholders": {
+      "days": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "premium_status_locked": {
+    "message": "You are on the free plan",
+    "description": "Status when trial expired and not purchased"
+  },
+  "premium_upgrade_button": {
+    "message": "Upgrade to Premium ($3)",
+    "description": "Button to upgrade to premium"
+  },
+  "premium_locked_hint": {
+    "message": "Premium unlocks \"Last 30 days\" and \"All time\" exports.",
+    "description": "Hint shown when export ranges are gated"
+  },
+  "premium_unlocked_hint": {
+    "message": "All export ranges are available.",
+    "description": "Hint shown when all export ranges are available"
   }
 }
