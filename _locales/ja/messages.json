@@ -1,0 +1,34 @@
+{
+  "appName": {
+    "message": "宿題スキャナ",
+    "description": "The name of the application"
+  },
+  "appDesc": {
+    "message": "カメラ/スクショから問題抽出、解き方ヒント (ローカルOCR)",
+    "description": "The description of the application"
+  },
+  "popup_title": {
+    "message": "宿題スキャナ",
+    "description": "Title in the popup"
+  },
+  "popup_scan_button": {
+    "message": "問題をスキャン",
+    "description": "Button to start scanning"
+  },
+  "popup_history_button": {
+    "message": "履歴を表示",
+    "description": "Button to show history"
+  },
+  "popup_settings_button": {
+    "message": "設定",
+    "description": "Button to open settings"
+  },
+  "options_title": {
+    "message": "設定",
+    "description": "Title in the options page"
+  },
+  "options_save_button": {
+    "message": "保存",
+    "description": "Button to save settings"
+  }
+}
