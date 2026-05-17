@@ -92,3 +92,36 @@ button:active {
 .icon {
   font-size: 1.2rem;
 }
+
+.hidden {
+  display: none;
+}
+
+.result-area {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.result-area h2 {
+  font-size: 1rem;
+  margin: 0 0 8px 0;
+}
+
+.ocr-text {
+  background-color: var(--secondary-bg);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.ocr-status {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--primary-color);
+  text-align: center;
+}

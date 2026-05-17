@@ -22,7 +22,7 @@
 ## Phase 3: コア機能実装 (T016-T030 = 15タスク、上の features 5個を3タスクずつ分解)
 - [x] T016: local-ocr — 設計
 - [x] T017: local-ocr — 実装
-- [ ] T018: local-ocr — テスト・整合
+- [x] T018: local-ocr — テスト・整合
 - [ ] T019: hint-template — 設計
 - [ ] T020: hint-template — 実装
 - [ ] T021: hint-template — テスト・整合

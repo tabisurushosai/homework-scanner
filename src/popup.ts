@@ -1,17 +1,45 @@
 import { applyI18n } from './i18n';
+import { ChromeOffscreenOcrEngine } from './ocr';
 
 document.addEventListener('DOMContentLoaded', () => {
   // Apply internationalization
   applyI18n();
 
+  const ocrEngine = new ChromeOffscreenOcrEngine();
+
   // Initialize event listeners
   const scanBtn = document.getElementById('scan-btn');
   const historyBtn = document.getElementById('history-btn');
   const settingsBtn = document.getElementById('settings-btn');
+  const resultArea = document.getElementById('result-area');
+  const ocrText = document.getElementById('ocr-text');
+  const ocrStatus = document.getElementById('ocr-status');
 
-  scanBtn?.addEventListener('click', () => {
+  scanBtn?.addEventListener('click', async () => {
     console.log('Scan button clicked');
-    // TODO: Implement scan functionality
+    
+    if (!resultArea || !ocrText || !ocrStatus) return;
+
+    // Show result area and status
+    resultArea.classList.remove('hidden');
+    ocrText.textContent = '';
+    ocrStatus.textContent = chrome.i18n.getMessage('popup_ocr_processing');
+
+    try {
+      // 1. Capture visible tab
+      // activeTab permission is required
+      const dataUrl = await chrome.tabs.captureVisibleTab({ format: 'png' });
+
+      // 2. Perform OCR
+      const result = await ocrEngine.recognize(dataUrl, 'jpn');
+
+      // 3. Display result
+      ocrText.textContent = result.text;
+      ocrStatus.textContent = '';
+    } catch (error) {
+      console.error('OCR Error:', error);
+      ocrStatus.textContent = chrome.i18n.getMessage('popup_ocr_error');
+    }
   });
 
   historyBtn?.addEventListener('click', () => {

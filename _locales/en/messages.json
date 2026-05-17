@@ -30,5 +30,17 @@
   "options_save_button": {
     "message": "Save",
     "description": "Button to save settings"
+  },
+  "popup_result_title": {
+    "message": "Scan Results",
+    "description": "Title for OCR results"
+  },
+  "popup_ocr_processing": {
+    "message": "Processing...",
+    "description": "Status message during OCR"
+  },
+  "popup_ocr_error": {
+    "message": "An error occurred",
+    "description": "Error message for OCR"
   }
 }

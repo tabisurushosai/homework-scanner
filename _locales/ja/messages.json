@@ -30,5 +30,17 @@
   "options_save_button": {
     "message": "保存",
     "description": "Button to save settings"
+  },
+  "popup_result_title": {
+    "message": "スキャン結果",
+    "description": "Title for OCR results"
+  },
+  "popup_ocr_processing": {
+    "message": "解析中...",
+    "description": "Status message during OCR"
+  },
+  "popup_ocr_error": {
+    "message": "エラーが発生しました",
+    "description": "Error message for OCR"
   }
 }
