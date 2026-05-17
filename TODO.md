@@ -23,7 +23,7 @@
 - [x] T016: local-ocr — 設計
 - [x] T017: local-ocr — 実装
 - [x] T018: local-ocr — テスト・整合
-- [ ] T019: hint-template — 設計
+- [x] T019: hint-template — 設計
 - [ ] T020: hint-template — 実装
 - [ ] T021: hint-template — テスト・整合
 - [ ] T022: topic-detect — 設計
