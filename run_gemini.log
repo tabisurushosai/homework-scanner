@@ -71,3 +71,9 @@ T010: Created PRIVACY.md and TERMS.md in legal/ with no-tracking statements and 
 YOLO mode is enabled. All tool calls will be automatically approved.
 YOLO mode is enabled. All tool calls will be automatically approved.
 Ripgrep is not available. Falling back to GrepTool.
+Completed T011: src/popup.html (基本レイアウト、i18n attr) and committed changes.
+[2026-05-17 23:11:11] [homework-scanner Loop 12] 残 24 タスク (yolo)...
+YOLO mode is enabled. All tool calls will be automatically approved.
+YOLO mode is enabled. All tool calls will be automatically approved.
+Ripgrep is not available. Falling back to GrepTool.
+Attempt 1 failed: You have exhausted your capacity on this model. Your quota will reset after 0s.. Retrying after 5171ms...
