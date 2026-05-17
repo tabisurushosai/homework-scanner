@@ -60,3 +60,8 @@ YOLO mode is enabled. All tool calls will be automatically approved.
 YOLO mode is enabled. All tool calls will be automatically approved.
 Ripgrep is not available. Falling back to GrepTool.
 Attempt 1 failed: You have exhausted your capacity on this model. Your quota will reset after 1s.. Retrying after 5559ms...
+Completed T009: Implemented src/background.ts with onInstalled initialization and marked it as done in TODO.md.
+[2026-05-17 23:09:34] [homework-scanner Loop 10] 残 26 タスク (yolo)...
+YOLO mode is enabled. All tool calls will be automatically approved.
+YOLO mode is enabled. All tool calls will be automatically approved.
+Ripgrep is not available. Falling back to GrepTool.
