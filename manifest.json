@@ -15,6 +15,10 @@
   "action": {
     "default_popup": "dist/src/popup.html"
   },
+  "options_ui": {
+    "page": "dist/src/options.html",
+    "open_in_tab": true
+  },
   "background": {
     "service_worker": "dist/src/background.js",
     "type": "module"
