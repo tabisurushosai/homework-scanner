@@ -142,5 +142,29 @@
   "progress_export_button": {
     "message": "CSV をエクスポート",
     "description": "Button to export progress CSV"
+  },
+  "export_range_label": {
+    "message": "期間:",
+    "description": "Label for export range selector"
+  },
+  "export_range_7d": {
+    "message": "直近7日",
+    "description": "Export range: last 7 days"
+  },
+  "export_range_30d": {
+    "message": "直近30日",
+    "description": "Export range: last 30 days"
+  },
+  "export_range_all": {
+    "message": "全期間",
+    "description": "Export range: all time"
+  },
+  "export_started": {
+    "message": "ダウンロードを開始しました",
+    "description": "Status message: export started"
+  },
+  "export_failed": {
+    "message": "エクスポートに失敗しました",
+    "description": "Status message: export failed"
   }
 }

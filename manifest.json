@@ -12,7 +12,8 @@
   "permissions": [
     "storage",
     "offscreen",
-    "activeTab"
+    "activeTab",
+    "downloads"
   ],
   "action": {
     "default_popup": "dist/src/popup.html"

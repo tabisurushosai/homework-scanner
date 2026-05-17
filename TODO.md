@@ -33,7 +33,7 @@
 - [x] T026: progress-log — 実装
 - [x] T027: progress-log — テスト・整合
 - [x] T028: parent-export — 設計
-- [ ] T029: parent-export — 実装
+- [x] T029: parent-export — 実装
 - [ ] T030: parent-export — テスト・整合
 
 ## Phase 4: Premium ゲート (T031-T033)

@@ -142,5 +142,29 @@
   "progress_export_button": {
     "message": "Export CSV",
     "description": "Button to export progress CSV"
+  },
+  "export_range_label": {
+    "message": "Range:",
+    "description": "Label for export range selector"
+  },
+  "export_range_7d": {
+    "message": "Last 7 days",
+    "description": "Export range: last 7 days"
+  },
+  "export_range_30d": {
+    "message": "Last 30 days",
+    "description": "Export range: last 30 days"
+  },
+  "export_range_all": {
+    "message": "All time",
+    "description": "Export range: all time"
+  },
+  "export_started": {
+    "message": "Download started",
+    "description": "Status message: export started"
+  },
+  "export_failed": {
+    "message": "Export failed",
+    "description": "Status message: export failed"
   }
 }

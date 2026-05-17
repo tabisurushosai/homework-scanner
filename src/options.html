@@ -26,8 +26,15 @@
             </table>
             <p id="progress-log-empty" data-i18n="progress_no_data" hidden></p>
             <div class="actions">
-                <button id="progress-export-csv" disabled data-i18n="progress_export_button"></button>
+                <label for="export-range" data-i18n="export_range_label"></label>
+                <select id="export-range">
+                    <option value="7d" data-i18n="export_range_7d"></option>
+                    <option value="30d" data-i18n="export_range_30d"></option>
+                    <option value="all" data-i18n="export_range_all"></option>
+                </select>
+                <button id="progress-export-csv" data-i18n="progress_export_button"></button>
             </div>
+            <p id="export-status" role="status" aria-live="polite" hidden></p>
         </section>
         <div class="actions">
             <button id="save" data-i18n="options_save_button">保存</button>
