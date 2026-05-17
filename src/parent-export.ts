@@ -5,7 +5,7 @@
  */
 
 import type { HomeworkItem } from './storage';
-import { toLocalDateString } from './progress-log';
+import { toLocalDateString } from './progress-log.ts';
 
 export interface ExportRow {
   date: string;
