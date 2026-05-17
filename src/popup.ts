@@ -1,6 +1,8 @@
 import { applyI18n } from './i18n';
 import { ChromeOffscreenOcrEngine } from './ocr';
 import { generateHint } from './hint';
+import { detectTopic } from './topic-detector';
+import { addHomeworkItem, type HomeworkItem } from './storage';
 
 document.addEventListener('DOMContentLoaded', () => {
   // Apply internationalization
@@ -43,10 +45,33 @@ document.addEventListener('DOMContentLoaded', () => {
       ocrStatus.textContent = '';
 
       // 4. Generate hint
-      if (result.text && hintArea && hintText) {
+      let hintStr: string | undefined;
+      let topicStr: string | undefined;
+      if (result.text) {
         const hint = generateHint(result.text);
-        hintText.textContent = hint.hint;
-        hintArea.classList.remove('hidden');
+        hintStr = hint.hint;
+        if (hintArea && hintText) {
+          hintText.textContent = hint.hint;
+          hintArea.classList.remove('hidden');
+        }
+        // 5. Detect topic (T023) — persisted for progress-log (T025-T027)
+        topicStr = detectTopic(result.text, hint.problemType).topic;
+      }
+
+      // 6. Persist homework item
+      if (result.text) {
+        const item: HomeworkItem = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          timestamp: Date.now(),
+          ocrText: result.text,
+          hint: hintStr,
+          topic: topicStr,
+        };
+        try {
+          await addHomeworkItem(item);
+        } catch (e) {
+          console.warn('Failed to persist homework item', e);
+        }
       }
     } catch (error) {
       console.error('OCR Error:', error);

@@ -78,5 +78,33 @@
   "hint_unknown": {
     "message": "Take your time. Don't skip over words — look for what the question is asking.",
     "description": "Fallback hint when type is unknown"
+  },
+  "topic_math": {
+    "message": "Math",
+    "description": "Topic label: math"
+  },
+  "topic_japanese": {
+    "message": "Japanese",
+    "description": "Topic label: Japanese language"
+  },
+  "topic_english": {
+    "message": "English",
+    "description": "Topic label: English"
+  },
+  "topic_science": {
+    "message": "Science",
+    "description": "Topic label: science"
+  },
+  "topic_social": {
+    "message": "Social Studies",
+    "description": "Topic label: social studies"
+  },
+  "topic_other": {
+    "message": "Other",
+    "description": "Topic label: other"
+  },
+  "topic_unknown": {
+    "message": "Not detected",
+    "description": "Topic label: undetected"
   }
 }

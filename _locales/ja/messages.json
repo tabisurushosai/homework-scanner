@@ -78,5 +78,33 @@
   "hint_unknown": {
     "message": "ゆっくりでいいよ。読み飛ばさず、聞かれていることを探してみよう。",
     "description": "Fallback hint when type is unknown"
+  },
+  "topic_math": {
+    "message": "算数・数学",
+    "description": "Topic label: math"
+  },
+  "topic_japanese": {
+    "message": "国語",
+    "description": "Topic label: Japanese language"
+  },
+  "topic_english": {
+    "message": "英語",
+    "description": "Topic label: English"
+  },
+  "topic_science": {
+    "message": "理科",
+    "description": "Topic label: science"
+  },
+  "topic_social": {
+    "message": "社会",
+    "description": "Topic label: social studies"
+  },
+  "topic_other": {
+    "message": "その他",
+    "description": "Topic label: other"
+  },
+  "topic_unknown": {
+    "message": "未判定",
+    "description": "Topic label: undetected"
   }
 }
