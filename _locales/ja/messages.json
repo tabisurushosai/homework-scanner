@@ -35,6 +35,10 @@
     "message": "スキャン結果",
     "description": "Title for OCR results"
   },
+  "popup_hint_title": {
+    "message": "解き方ヒント",
+    "description": "Title for hint section"
+  },
   "popup_ocr_processing": {
     "message": "解析中...",
     "description": "Status message during OCR"
@@ -42,5 +46,37 @@
   "popup_ocr_error": {
     "message": "エラーが発生しました",
     "description": "Error message for OCR"
+  },
+  "hint_arithmetic_add": {
+    "message": "足し算だね。まず大きい数を覚えて、小さい数を足してみよう。",
+    "description": "Hint for addition problems"
+  },
+  "hint_arithmetic_sub": {
+    "message": "引き算だね。引かれる数から引く数を取ったらいくつ残るか考えてみよう。",
+    "description": "Hint for subtraction problems"
+  },
+  "hint_arithmetic_mul": {
+    "message": "かけ算だね。九九を思い出してゆっくり計算してみよう。",
+    "description": "Hint for multiplication problems"
+  },
+  "hint_arithmetic_div": {
+    "message": "わり算だね。いくつずつ分けられるか考えてみよう。",
+    "description": "Hint for division problems"
+  },
+  "hint_kanji": {
+    "message": "漢字の問題だね。よく見て、知ってる読みから順に考えよう。",
+    "description": "Hint for kanji problems"
+  },
+  "hint_english_word": {
+    "message": "英単語だね。最初の音と最後の音から思い出してみよう。",
+    "description": "Hint for English word problems"
+  },
+  "hint_reading": {
+    "message": "長い文章は、まず一文ずつゆっくり読もう。何を聞かれているか線を引いてみて。",
+    "description": "Hint for reading comprehension problems"
+  },
+  "hint_unknown": {
+    "message": "ゆっくりでいいよ。読み飛ばさず、聞かれていることを探してみよう。",
+    "description": "Fallback hint when type is unknown"
   }
 }

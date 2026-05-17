@@ -1,5 +1,6 @@
 import { applyI18n } from './i18n';
 import { ChromeOffscreenOcrEngine } from './ocr';
+import { generateHint } from './hint';
 
 document.addEventListener('DOMContentLoaded', () => {
   // Apply internationalization
@@ -14,15 +15,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const resultArea = document.getElementById('result-area');
   const ocrText = document.getElementById('ocr-text');
   const ocrStatus = document.getElementById('ocr-status');
+  const hintArea = document.getElementById('hint-area');
+  const hintText = document.getElementById('hint-text');
 
   scanBtn?.addEventListener('click', async () => {
     console.log('Scan button clicked');
-    
+
     if (!resultArea || !ocrText || !ocrStatus) return;
 
     // Show result area and status
     resultArea.classList.remove('hidden');
     ocrText.textContent = '';
+    if (hintArea) hintArea.classList.add('hidden');
+    if (hintText) hintText.textContent = '';
     ocrStatus.textContent = chrome.i18n.getMessage('popup_ocr_processing');
 
     try {
@@ -36,6 +41,13 @@ document.addEventListener('DOMContentLoaded', () => {
       // 3. Display result
       ocrText.textContent = result.text;
       ocrStatus.textContent = '';
+
+      // 4. Generate hint
+      if (result.text && hintArea && hintText) {
+        const hint = generateHint(result.text);
+        hintText.textContent = hint.hint;
+        hintArea.classList.remove('hidden');
+      }
     } catch (error) {
       console.error('OCR Error:', error);
       ocrStatus.textContent = chrome.i18n.getMessage('popup_ocr_error');

@@ -35,6 +35,10 @@
     "message": "Scan Results",
     "description": "Title for OCR results"
   },
+  "popup_hint_title": {
+    "message": "Hint",
+    "description": "Title for hint section"
+  },
   "popup_ocr_processing": {
     "message": "Processing...",
     "description": "Status message during OCR"
@@ -42,5 +46,37 @@
   "popup_ocr_error": {
     "message": "An error occurred",
     "description": "Error message for OCR"
+  },
+  "hint_arithmetic_add": {
+    "message": "It's an addition problem. Hold the bigger number in mind and add the smaller one.",
+    "description": "Hint for addition problems"
+  },
+  "hint_arithmetic_sub": {
+    "message": "It's a subtraction problem. Take the second number away from the first and see what's left.",
+    "description": "Hint for subtraction problems"
+  },
+  "hint_arithmetic_mul": {
+    "message": "It's a multiplication problem. Recall your times tables and work it out slowly.",
+    "description": "Hint for multiplication problems"
+  },
+  "hint_arithmetic_div": {
+    "message": "It's a division problem. Think about how many equal groups you can make.",
+    "description": "Hint for division problems"
+  },
+  "hint_kanji": {
+    "message": "It's a kanji question. Look carefully and try the readings you already know first.",
+    "description": "Hint for kanji problems"
+  },
+  "hint_english_word": {
+    "message": "It's an English word. Try to remember the first sound and the last sound.",
+    "description": "Hint for English word problems"
+  },
+  "hint_reading": {
+    "message": "For long passages, read one sentence at a time. Underline what the question is asking.",
+    "description": "Hint for reading comprehension problems"
+  },
+  "hint_unknown": {
+    "message": "Take your time. Don't skip over words — look for what the question is asking.",
+    "description": "Fallback hint when type is unknown"
   }
 }

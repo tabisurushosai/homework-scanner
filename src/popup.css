@@ -125,3 +125,21 @@ button:active {
   color: var(--primary-color);
   text-align: center;
 }
+
+.hint-area {
+  margin-top: 12px;
+}
+
+.hint-area h3 {
+  font-size: 0.95rem;
+  margin: 0 0 6px 0;
+}
+
+.hint-text {
+  background-color: var(--secondary-bg);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
