@@ -106,5 +106,41 @@
   "topic_unknown": {
     "message": "Not detected",
     "description": "Topic label: undetected"
+  },
+  "progress_today_title": {
+    "message": "Today's Activity",
+    "description": "Section title for today's progress in popup"
+  },
+  "progress_today_count_label": {
+    "message": "Problems today:",
+    "description": "Label for today's problem count"
+  },
+  "progress_topics_label": {
+    "message": "By topic:",
+    "description": "Label for per-topic breakdown"
+  },
+  "progress_no_data": {
+    "message": "No records yet",
+    "description": "Message when no progress records exist"
+  },
+  "progress_options_title": {
+    "message": "Learning Log (last 7 days)",
+    "description": "Section title in options for recent log"
+  },
+  "progress_th_date": {
+    "message": "Date",
+    "description": "Table header: date"
+  },
+  "progress_th_total": {
+    "message": "Total",
+    "description": "Table header: total"
+  },
+  "progress_th_topics": {
+    "message": "Breakdown",
+    "description": "Table header: per-topic breakdown"
+  },
+  "progress_export_button": {
+    "message": "Export CSV",
+    "description": "Button to export progress CSV"
   }
 }

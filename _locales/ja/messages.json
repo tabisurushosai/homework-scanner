@@ -106,5 +106,41 @@
   "topic_unknown": {
     "message": "未判定",
     "description": "Topic label: undetected"
+  },
+  "progress_today_title": {
+    "message": "今日の学習",
+    "description": "Section title for today's progress in popup"
+  },
+  "progress_today_count_label": {
+    "message": "今日やった問題数:",
+    "description": "Label for today's problem count"
+  },
+  "progress_topics_label": {
+    "message": "教科別:",
+    "description": "Label for per-topic breakdown"
+  },
+  "progress_no_data": {
+    "message": "まだ記録がありません",
+    "description": "Message when no progress records exist"
+  },
+  "progress_options_title": {
+    "message": "学習ログ (直近7日)",
+    "description": "Section title in options for recent log"
+  },
+  "progress_th_date": {
+    "message": "日付",
+    "description": "Table header: date"
+  },
+  "progress_th_total": {
+    "message": "合計",
+    "description": "Table header: total"
+  },
+  "progress_th_topics": {
+    "message": "内訳",
+    "description": "Table header: per-topic breakdown"
+  },
+  "progress_export_button": {
+    "message": "CSV をエクスポート",
+    "description": "Button to export progress CSV"
   }
 }

@@ -2,11 +2,40 @@ import { applyI18n } from './i18n';
 import { ChromeOffscreenOcrEngine } from './ocr';
 import { generateHint } from './hint';
 import { detectTopic } from './topic-detector';
-import { addHomeworkItem, type HomeworkItem } from './storage';
+import { addHomeworkItem, getStorage, type HomeworkItem } from './storage';
+import { summarize } from './progress-log';
+
+async function renderProgress(): Promise<void> {
+  const section = document.getElementById('progress-section');
+  const countEl = document.getElementById('progress-today-count');
+  const topicsEl = document.getElementById('progress-today-topics');
+  if (!section || !countEl || !topicsEl) return;
+
+  const items = (await getStorage('homework_items')) ?? [];
+  if (items.length === 0) {
+    section.hidden = true;
+    return;
+  }
+
+  const summary = summarize(items);
+  countEl.textContent = String(summary.today.total);
+
+  topicsEl.innerHTML = '';
+  const entries = Object.entries(summary.today.byTopic).sort((a, b) => b[1] - a[1]);
+  for (const [topic, count] of entries) {
+    const li = document.createElement('li');
+    const label = chrome.i18n.getMessage('topic_' + topic) || topic;
+    li.textContent = `${label}: ${count}`;
+    topicsEl.appendChild(li);
+  }
+  section.hidden = false;
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   // Apply internationalization
   applyI18n();
+
+  renderProgress().catch((e) => console.warn('Failed to render progress', e));
 
   const ocrEngine = new ChromeOffscreenOcrEngine();
 
@@ -69,6 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         try {
           await addHomeworkItem(item);
+          await renderProgress();
         } catch (e) {
           console.warn('Failed to persist homework item', e);
         }

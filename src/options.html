@@ -12,6 +12,23 @@
         <div class="settings-group">
             <p>設定項目は今後追加されます。</p>
         </div>
+        <section id="progress-log-section" class="settings-group">
+            <h2 data-i18n="progress_options_title"></h2>
+            <table id="progress-log-table" class="progress-log-table">
+                <thead>
+                    <tr>
+                        <th data-i18n="progress_th_date"></th>
+                        <th data-i18n="progress_th_total"></th>
+                        <th data-i18n="progress_th_topics"></th>
+                    </tr>
+                </thead>
+                <tbody id="progress-log-tbody"></tbody>
+            </table>
+            <p id="progress-log-empty" data-i18n="progress_no_data" hidden></p>
+            <div class="actions">
+                <button id="progress-export-csv" disabled data-i18n="progress_export_button"></button>
+            </div>
+        </section>
         <div class="actions">
             <button id="save" data-i18n="options_save_button">保存</button>
         </div>

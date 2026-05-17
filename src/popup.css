@@ -143,3 +143,45 @@ button:active {
   font-size: 0.9rem;
   line-height: 1.4;
 }
+
+.progress-section {
+  margin-top: 16px;
+  padding: 12px;
+  background-color: var(--secondary-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.progress-section h2 {
+  font-size: 1rem;
+  margin: 0 0 8px 0;
+}
+
+.progress-section p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+
+.progress-topics-label {
+  margin-top: 8px !important;
+  font-weight: 600;
+}
+
+.progress-topics {
+  margin: 4px 0 0 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+}
+
+.progress-log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.progress-log-table th,
+.progress-log-table td {
+  border-bottom: 1px solid var(--border-color);
+  padding: 6px 4px;
+  text-align: left;
+}

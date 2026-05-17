@@ -30,7 +30,7 @@
 - [x] T023: topic-detect — 実装
 - [x] T024: topic-detect — テスト・整合
 - [x] T025: progress-log — 設計
-- [ ] T026: progress-log — 実装
+- [x] T026: progress-log — 実装
 - [ ] T027: progress-log — テスト・整合
 - [ ] T028: parent-export — 設計
 - [ ] T029: parent-export — 実装
