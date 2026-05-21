@@ -5,6 +5,14 @@ import { detectTopic } from './topic-detector';
 import { addHomeworkItem, getStorage, type HomeworkItem } from './storage';
 import { summarize } from './progress-log';
 
+function openOptionsPage(): void {
+  if (chrome.runtime.openOptionsPage) {
+    chrome.runtime.openOptionsPage();
+  } else {
+    window.open(chrome.runtime.getURL('options.html'));
+  }
+}
+
 async function renderProgress(): Promise<void> {
   const section = document.getElementById('progress-section');
   const countEl = document.getElementById('progress-today-count');
@@ -110,15 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   historyBtn?.addEventListener('click', () => {
-    console.log('History button clicked');
-    // TODO: Implement history view
+    openOptionsPage();
   });
 
   settingsBtn?.addEventListener('click', () => {
-    if (chrome.runtime.openOptionsPage) {
-      chrome.runtime.openOptionsPage();
-    } else {
-      window.open(chrome.runtime.getURL('options.html'));
-    }
+    openOptionsPage();
   });
 });
