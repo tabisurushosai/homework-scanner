@@ -13,6 +13,7 @@ The Extension uses `chrome.storage.local` to store your settings and progress da
 
 ### 4. Third-Party Services
 The Extension does not use any third-party analytics or advertising services.
+If you choose to upgrade to Premium, the Extension opens a Stripe-hosted checkout page in a new tab. The Extension does not send homework images, OCR text, progress data, or settings to Stripe.
 
 ---
 
@@ -29,3 +30,4 @@ OCRや画像解析を含むすべてのデータ処理は、ブラウザ内で�
 
 ### 4. 第三者サービス
 本拡張機能は、第三者による分析や広告サービスを使用していません。
+プレミアムへのアップグレードを選択した場合、本拡張機能は Stripe がホストする決済ページを新しいタブで開きます。本拡張機能が宿題画像、OCRテキスト、進捗データ、または設定を Stripe に送信することはありません。
